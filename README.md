@@ -132,34 +132,6 @@ npm run db:studio    # 打开Drizzle Studio可视化管理
 
 ### 必需环境变量
 
-```bash
-# 数据库配置
-DATABASE_URL=postgresql://username:password@host:port/dbname
-
-# NextAuth认证配置
-NEXTAUTH_URL=http://localhost:3000
-NEXTAUTH_SECRET=your_nextauth_secret_key
-
-# OAuth提供商配置
-GOOGLE_CLIENT_ID=your_google_oauth_client_id
-GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
-GITHUB_ID=your_github_oauth_app_id
-GITHUB_SECRET=your_github_oauth_app_secret
-
-# Replicate AI配置
-REPLICATE_API_TOKEN=your_replicate_api_token
-
-# Cloudflare R2存储配置
-CLOUDFLARE_R2_ACCESS_KEY_ID=your_r2_access_key
-CLOUDFLARE_R2_SECRET_ACCESS_KEY=your_r2_secret_key
-CLOUDFLARE_R2_BUCKET_NAME=your_r2_bucket_name
-CLOUDFLARE_R2_ENDPOINT=your_r2_endpoint_url
-STORAGE_DOMAIN=your_r2_public_domain
-
-# Stripe支付配置
-STRIPE_SECRET_KEY=your_stripe_secret_key
-STRIPE_WEBHOOK_SECRET=your_stripe_webhook_secret
-```
 
 ## 🚀 快速开始
 
@@ -191,7 +163,7 @@ npm run dev
 ```
 
 6. **访问应用**:
-- **主功能页面**: http://localhost:3000 (Product-in-Hand生成)
+- **主功能页面**: https://productinhand.com (Product-in-Hand生成)
 - **营销展示页面**: http://localhost:3000/avatar-video-generator
 
 ## 🏗️ 核心功能实现详解
@@ -217,54 +189,6 @@ npm run dev
 5. 计算OCR分数 (80-100分)
 6. 扣除用户积分
 7. 更新任务状态为completed
-```
-
-### 数据库设计
-
-**核心表结构**:
-```sql
--- 用户表
-users: id, uuid, email, nickname, credits, created_at
-
--- 产品任务表 (核心业务)
-product_jobs: 
-  - id, user_uuid
-  - person_image_key, product_image_key
-  - result_image_keys (JSON数组)
-  - status, ocr_score, credit_cost
-  - error_message, created_at, completed_at
-
--- 积分系统表
-credits: id, user_uuid, trans_type, credits, order_no
-
--- 订单表
-orders: id, user_uuid, amount, credits, status
-```
-
-### AI生成技术详解
-
-**Nano-Banana模型配置**:
-```typescript
-const prediction = await replicate.predictions.create({
-  model: "google/nano-banana",
-  input: {
-    image_input: [productImageUrl, personImageUrl],
-    prompt: buildNanoBananaPrompt(),
-    output_format: "jpg"
-  }
-});
-```
-
-**专业提示词模板**:
-```
-Professional product photography: seated person in a talking-head scene, 
-naturally holding the product at chest level with a single, clear left hand, 
-elbow relaxed, product held between thumb and fingers near the right side of the frame; 
-preserve the exact product design, text, branding, and all visual details from the reference; 
-maintain the person's original facial features and current mouth shape unchanged; 
-product label clearly facing the camera and perfectly legible; 
-clean professional lighting, eye-level camera; commercial photography style, 
-suitable for digital avatar content...
 ```
 
 ## 📊 性能指标与质量控制
